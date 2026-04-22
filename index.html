@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isaac Gaxiola — Diseñador Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #07070f;
+      --surface: #0f0f1a;
+      --surface2: #16162a;
+      --primary: #6c63ff;
+      --accent: #00d4ff;
+      --grad: linear-gradient(135deg, #6c63ff 0%, #00d4ff 100%);
+      --text: #f0f0ff;
+      --muted: #8888aa;
+      --border: rgba(108,99,255,0.2);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 6%;
+      background: rgba(7,7,15,0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.2rem;
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      padding: 0.55rem 1.4rem; border-radius: 50px;
+      background: var(--grad); color: #fff;
+      font-weight: 600; font-size: 0.85rem;
+      text-decoration: none; transition: opacity .2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 7rem 6% 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute; top: -200px; right: -200px;
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(108,99,255,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-glow2 {
+      position: absolute; bottom: -200px; left: -100px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,212,255,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 4rem;
+      max-width: 1100px; margin: 0 auto; width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 1rem; border-radius: 50px;
+      border: 1px solid var(--border);
+      background: rgba(108,99,255,0.08);
+      font-size: 0.78rem; font-weight: 500; color: var(--accent);
+      margin-bottom: 1.5rem; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: blink 1.4s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      font-weight: 700; line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+    .hero-title .grad { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-desc {
+      font-size: 1.05rem; color: var(--muted); line-height: 1.75;
+      margin-bottom: 2rem; max-width: 480px;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 0.85rem 2rem; border-radius: 50px;
+      background: var(--grad); color: #fff;
+      font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 0 30px rgba(108,99,255,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(108,99,255,0.5); }
+    .btn-secondary {
+      padding: 0.85rem 2rem; border-radius: 50px;
+      border: 1px solid var(--border); color: var(--text);
+      font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; transition: border-color .2s, background .2s;
+    }
+    .btn-secondary:hover { border-color: var(--primary); background: rgba(108,99,255,0.08); }
+
+    /* ─── PROFILE CARD ─── */
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2rem;
+      position: relative;
+    }
+    .profile-card::before {
+      content: '';
+      position: absolute; inset: -1px; border-radius: 24px;
+      background: var(--grad); z-index: -1; opacity: 0.3;
+    }
+    .ig-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .ig-avatar {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--grad);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; font-weight: 700; color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px rgba(108,99,255,0.5);
+    }
+    .ig-info h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .ig-handle { font-size: 0.82rem; color: var(--muted); }
+    .ig-verified {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--accent); margin-left: 0.3rem;
+      font-size: 0.6rem; color: var(--bg);
+    }
+    .ig-stats {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 0.5rem; margin-bottom: 1.5rem;
+    }
+    .ig-stat {
+      background: var(--surface2); border-radius: 12px;
+      padding: 0.75rem; text-align: center;
+    }
+    .ig-stat-num { font-weight: 700; font-size: 1.1rem; }
+    .ig-stat-label { font-size: 0.7rem; color: var(--muted); margin-top: 0.15rem; }
+    .ig-bio { font-size: 0.83rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.2rem; }
+    .ig-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 4px;
+      border-radius: 12px; overflow: hidden;
+    }
+    .ig-photo {
+      aspect-ratio: 1;
+      background: var(--surface2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      position: relative; overflow: hidden;
+    }
+    .ig-photo::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--grad); opacity: 0.15;
+    }
+    .ig-photo:nth-child(1) { background: linear-gradient(135deg,#1a1a3e,#2a1a5e); }
+    .ig-photo:nth-child(2) { background: linear-gradient(135deg,#0a2a3e,#0a3a5e); }
+    .ig-photo:nth-child(3) { background: linear-gradient(135deg,#1a0a3e,#3a0a5e); }
+    .ig-photo:nth-child(4) { background: linear-gradient(135deg,#0a1a2e,#1a2a5e); }
+    .ig-photo:nth-child(5) { background: linear-gradient(135deg,#1a2a0e,#2a3a2e); }
+    .ig-photo:nth-child(6) { background: linear-gradient(135deg,#2a0a1e,#4a1a2e); }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 6%;
+    }
+    .stats-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem; font-weight: 700;
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 0.3rem;
+    }
+    .stat-label { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 6rem 6%; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700;
+      margin-bottom: 1rem; line-height: 1.2;
+    }
+    .section-desc { color: var(--muted); font-size: 1rem; line-height: 1.75; max-width: 560px; }
+
+    /* ─── SERVICES ─── */
+    #servicios { background: var(--surface); }
+    .services-header { margin-bottom: 3rem; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: border-color .3s, transform .3s;
+      cursor: default;
+    }
+    .service-card:hover { border-color: var(--primary); transform: translateY(-4px); }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: rgba(108,99,255,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1.2rem;
+    }
+    .service-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.6rem; }
+    .service-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+    /* ─── PORTFOLIO ─── */
+    #portfolio {}
+    .portfolio-header { margin-bottom: 3rem; }
+    .portfolio-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px,1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden;
+      transition: transform .3s, border-color .3s;
+    }
+    .project-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+    .project-thumb {
+      height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; position: relative; overflow: hidden;
+    }
+    .project-thumb .overlay {
+      position: absolute; inset: 0;
+      background: var(--grad); opacity: 0.12;
+    }
+    .pt1 { background: linear-gradient(135deg, #0d0d2b, #1a1a4e); }
+    .pt2 { background: linear-gradient(135deg, #0a1e2b, #0a2e4e); }
+    .pt3 { background: linear-gradient(135deg, #1a0d2b, #2a0d4e); }
+    .project-info { padding: 1.5rem; }
+    .project-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+    .tag {
+      padding: 0.25rem 0.7rem; border-radius: 50px;
+      background: rgba(108,99,255,0.12); border: 1px solid rgba(108,99,255,0.2);
+      font-size: 0.72rem; font-weight: 500; color: var(--primary);
+    }
+    .project-info h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .project-info p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+    .project-live {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      margin-top: 1rem; padding: 0.5rem 1.1rem; border-radius: 50px;
+      background: var(--grad); color: #fff;
+      font-size: 0.78rem; font-weight: 600; text-decoration: none;
+      transition: opacity .2s; width: fit-content;
+    }
+    .project-live:hover { opacity: 0.85; }
+    .project-card.featured {
+      grid-column: 1 / -1;
+      display: grid; grid-template-columns: 1fr 1fr;
+    }
+    .project-card.featured .project-thumb { height: auto; min-height: 260px; }
+    .project-card.featured .project-info { display: flex; flex-direction: column; justify-content: center; padding: 2rem; }
+    .project-card.featured h3 { font-size: 1.25rem; }
+    .project-card.featured p { font-size: 0.92rem; }
+    .first-badge {
+      display: inline-block; margin-bottom: 0.75rem;
+      padding: 0.25rem 0.8rem; border-radius: 50px;
+      background: rgba(0,212,255,0.12); border: 1px solid rgba(0,212,255,0.3);
+      font-size: 0.7rem; font-weight: 600; color: var(--accent);
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    @media (max-width: 640px) {
+      .project-card.featured { grid-template-columns: 1fr; }
+      .project-card.featured .project-thumb { min-height: 180px; }
+    }
+
+    /* ─── PROCESO ─── */
+    #proceso { background: var(--surface); }
+    .proceso-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .paso {
+      position: relative; padding: 1.75rem;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 20px;
+    }
+    .paso-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3rem; font-weight: 700;
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1; margin-bottom: 1rem;
+    }
+    .paso h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .paso p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+    /* ─── CONTACT ─── */
+    #contacto {
+      text-align: center;
+      background: radial-gradient(ellipse at center, rgba(108,99,255,0.1) 0%, transparent 70%);
+    }
+    .contact-card {
+      max-width: 600px; margin: 3rem auto 0;
+      background: var(--surface);
+      border: 1px solid var(--border); border-radius: 28px;
+      padding: 3rem 2.5rem;
+    }
+    .contact-card p { color: var(--muted); margin-bottom: 2rem; line-height: 1.75; }
+    .contact-email {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      padding: 0.9rem 2rem; border-radius: 50px;
+      background: var(--grad); color: #fff;
+      font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; margin-bottom: 1.5rem;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 0 30px rgba(108,99,255,0.35);
+    }
+    .contact-email:hover { transform: translateY(-2px); box-shadow: 0 0 45px rgba(108,99,255,0.5); }
+    .contact-ig {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      color: var(--muted); font-size: 0.85rem; text-decoration: none;
+      transition: color .2s;
+    }
+    .contact-ig:hover { color: var(--text); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center; padding: 2rem 6%;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.82rem;
+    }
+    footer span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-inner > div:first-child { order: 2; }
+      .profile-card { order: 1; }
+      .stats-inner { grid-template-columns: repeat(2,1fr); }
+      nav .nav-links { display: none; }
+    }
+    @media (max-width: 480px) {
+      .stats-inner { grid-template-columns: repeat(2,1fr); gap: 1rem; }
+      .hero-actions { flex-direction: column; }
+      .btn-primary, .btn-secondary { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">IG.</div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Trabajemos juntos</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <!-- TEXT -->
+    <div>
+      <div class="hero-badge"><span></span> Disponible para proyectos</div>
+      <h1 class="hero-title">
+        Diseño webs que<br>
+        <span class="grad">convierten visitas</span><br>
+        en clientes
+      </h1>
+      <p class="hero-desc">
+        Soy Isaac Gaxiola, diseñador web. Creo sitios rápidos, modernos y con propósito —
+        cada pixel al servicio de tu negocio.
+      </p>
+      <div class="hero-actions">
+        <a href="#portfolio" class="btn-primary">Ver mi trabajo</a>
+        <a href="#contacto" class="btn-secondary">Contáctame</a>
+      </div>
+    </div>
+
+    <!-- INSTAGRAM CARD -->
+    <div class="profile-card">
+      <div class="ig-header">
+        <div class="ig-avatar">IG</div>
+        <div class="ig-info">
+          <h3>Isaac Gaxiola <span class="ig-verified">✓</span></h3>
+          <div class="ig-handle">@isaac.gaxiola</div>
+        </div>
+      </div>
+      <div class="ig-stats">
+        <div class="ig-stat">
+          <div class="ig-stat-num">—</div>
+          <div class="ig-stat-label">Posts</div>
+        </div>
+        <div class="ig-stat">
+          <div class="ig-stat-num">—</div>
+          <div class="ig-stat-label">Seguidores</div>
+        </div>
+        <div class="ig-stat">
+          <div class="ig-stat-num">—</div>
+          <div class="ig-stat-label">Seguidos</div>
+        </div>
+      </div>
+      <p class="ig-bio">Diseñador web · Creo páginas que ayudan a marcas a crecer online 🚀</p>
+      <div class="ig-grid">
+        <div class="ig-photo">🎨</div>
+        <div class="ig-photo">💻</div>
+        <div class="ig-photo">✨</div>
+        <div class="ig-photo">🖥️</div>
+        <div class="ig-photo">🚀</div>
+        <div class="ig-photo">⚡</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-number">+30</div>
+      <div class="stat-label">Proyectos completados</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">100%</div>
+      <div class="stat-label">Clientes satisfechos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">+3</div>
+      <div class="stat-label">Años de experiencia</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">⚡ Fast</div>
+      <div class="stat-label">Velocidad de entrega</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-inner">
+    <div class="services-header">
+      <div class="section-tag">Lo que ofrezco</div>
+      <h2 class="section-title">Servicios de diseño web</h2>
+      <p class="section-desc">Desde landing pages hasta webs completas — diseño pensado para resultados reales.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🎯</div>
+        <h3>Landing Pages</h3>
+        <p>Páginas de aterrizaje optimizadas para convertir visitas en leads o ventas. Diseño limpio, carga rápida y enfocado en el objetivo.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>Webs Corporativas</h3>
+        <p>Sitios web completos que reflejan la identidad de tu marca. Profesionales, modernos y adaptados a cualquier dispositivo.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛒</div>
+        <h3>Tiendas Online</h3>
+        <p>Ecommerce con diseño atractivo y experiencia de compra fluida. Tu negocio abierto las 24 horas.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Diseño Responsive</h3>
+        <p>Cada web que creo se ve perfecta en móvil, tablet y escritorio. Sin compromisos en ningún dispositivo.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>Optimización Web</h3>
+        <p>Mejoro la velocidad, el SEO y el rendimiento de tu web actual para que Google y tus usuarios la amen.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>Rediseño y Refresh</h3>
+        <p>Actualizo webs antiguas con diseño moderno manteniendo tu identidad de marca. Nuevo look, misma esencia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-inner">
+    <div class="portfolio-header">
+      <div class="section-tag">Mi trabajo</div>
+      <h2 class="section-title">Proyectos recientes</h2>
+      <p class="section-desc">Una muestra de lo que puedo construir para ti.</p>
+    </div>
+    <div class="portfolio-grid">
+
+      <!-- PROYECTO REAL: Green's Carpet -->
+      <div class="project-card featured">
+        <div class="project-thumb" style="background: linear-gradient(135deg, #0a1e3e, #0d3060); font-size: 4rem;">
+          🧹<div class="overlay"></div>
+        </div>
+        <div class="project-info">
+          <div class="first-badge">⭐ Mi primer proyecto real</div>
+          <div class="project-tags">
+            <span class="tag">Web Corporativa</span>
+            <span class="tag">HTML / CSS</span>
+            <span class="tag">Responsive</span>
+          </div>
+          <h3>Green's Carpet & Upholstery Cleaning</h3>
+          <p>Web completa para empresa de limpieza de alfombras en Kansas City, operando desde 1993. Incluye galería de antes/después, secciones de servicios, formulario de contacto y sistema de emergencias 24h. Diseño profesional en azul y blanco con enfoque en conversión local.</p>
+          <a href="https://xsaack.github.io/Demos/" target="_blank" class="project-live">
+            ↗ Ver proyecto en vivo
+          </a>
+        </div>
+      </div>
+
+      <!-- PLACEHOLDERS (reemplaza con tus próximos proyectos) -->
+      <div class="project-card">
+        <div class="project-thumb pt2">
+          <span>💼</span><div class="overlay"></div>
+        </div>
+        <div class="project-info">
+          <div class="project-tags">
+            <span class="tag">Próximamente</span>
+          </div>
+          <h3>Tu próximo proyecto</h3>
+          <p>¿Tienes otro proyecto? Dime el link y lo añado aquí con todos sus detalles.</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb pt3">
+          <span>🚀</span><div class="overlay"></div>
+        </div>
+        <div class="project-info">
+          <div class="project-tags">
+            <span class="tag">Próximamente</span>
+          </div>
+          <h3>Tu próximo proyecto</h3>
+          <p>Cada web que construyes es una pieza de tu portafolio. Sigue sumando.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM SECTION -->
+<section id="instagram" style="background: var(--surface); padding: 5rem 6%;">
+  <div class="section-inner" style="text-align:center;">
+    <div class="section-tag">Sígueme</div>
+    <h2 class="section-title" style="margin: 0 auto 1rem;">Mi día a día en Instagram</h2>
+    <p class="section-desc" style="margin: 0 auto 2.5rem;">Comparto proyectos, procesos y tips de diseño web. Únete a la comunidad.</p>
+    <a href="https://instagram.com/isaac.gaxiola" target="_blank" style="
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      padding: 0.9rem 2.2rem; border-radius: 50px;
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      color: #fff; font-weight: 600; font-size: 1rem;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 0 30px rgba(253,29,29,0.3);
+    " onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      @isaac.gaxiola
+    </a>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso">
+  <div class="section-inner">
+    <div>
+      <div class="section-tag">Cómo trabajo</div>
+      <h2 class="section-title">Mi proceso</h2>
+      <p class="section-desc">Simple, claro y sin sorpresas. Así es trabajar conmigo.</p>
+    </div>
+    <div class="proceso-grid">
+      <div class="paso">
+        <div class="paso-num">01</div>
+        <h3>Descubrimiento</h3>
+        <p>Entiendo tu negocio, tus objetivos y a quién quieres llegar. Una llamada de 30 min es suficiente.</p>
+      </div>
+      <div class="paso">
+        <div class="paso-num">02</div>
+        <h3>Propuesta</h3>
+        <p>Diseño una propuesta visual con estructura, colores y tipografía antes de escribir una línea de código.</p>
+      </div>
+      <div class="paso">
+        <div class="paso-num">03</div>
+        <h3>Desarrollo</h3>
+        <p>Construyo la web con código limpio, veloz y SEO-friendly. Te mantengo informado en cada paso.</p>
+      </div>
+      <div class="paso">
+        <div class="paso-num">04</div>
+        <h3>Entrega</h3>
+        <p>Revisamos juntos, ajustamos lo que sea necesario y lanzamos. Tu web, lista para el mundo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="section-inner">
+    <div class="section-tag">Hablemos</div>
+    <h2 class="section-title">¿Tienes un proyecto en mente?</h2>
+    <div class="contact-card">
+      <p>
+        Cuéntame qué necesitas y te digo cómo puedo ayudarte.
+        Respondo en menos de 24 horas.
+      </p>
+      <a href="mailto:isaac.twelve@gmail.com" class="contact-email">
+        ✉️ &nbsp;isaac.twelve@gmail.com
+      </a>
+      <br>
+      <a href="https://instagram.com/isaac.gaxiola" target="_blank" class="contact-ig">
+        📸 @isaac.gaxiola en Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Isaac Gaxiola</span> · Diseñador Web · Hecho con ❤️</p>
+</footer>
+
+</body>
+</html>
